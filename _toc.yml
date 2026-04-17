@@ -1,0 +1,9 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: intro
+chapters:
+- file: notebooks/01_einleitung
+- file: notebooks/02_daten_importieren
+- file: notebooks/03_explorative_analyse
