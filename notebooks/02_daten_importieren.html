@@ -1,0 +1,954 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Modul 2: Datensatz importieren und inspizieren &#8212; My sample book</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=8878045cc6db502f8baf" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script src="../_static/scripts/fontawesome.js?digest=8878045cc6db502f8baf"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf" />
+
+    <script src="../_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'notebooks/02_daten_importieren';</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Modul 3: Explorative Datenanalyse" href="03_explorative_analyse.html" />
+    <link rel="prev" title="Modul 1: Einleitung &amp; Setup" href="01_einleitung.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="" />
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../intro.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo.png" class="logo__image only-light" alt="My sample book - Home"/>
+    <img src="../_static/logo.png" class="logo__image only-dark pst-js-only" alt="My sample book - Home"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../intro.html">
+                    Welcome to your Jupyter Book
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="01_einleitung.html">Modul 1: Einleitung &amp; Setup</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">Modul 2: Datensatz importieren und inspizieren</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03_explorative_analyse.html">Modul 3: Explorative Datenanalyse</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-source-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Source repositories">
+    <i class="fab fa-github"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book" target="_blank"
+   class="btn btn-sm btn-source-repository-button dropdown-item"
+   title="Source repository"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+<span class="btn__text-container">Repository</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li><a href="https://github.com/executablebooks/jupyter-book/issues/new?title=Issue%20on%20page%20%2Fnotebooks/02_daten_importieren.html&body=Your%20issue%20content%20here." target="_blank"
+   class="btn btn-sm btn-source-issues-button dropdown-item"
+   title="Open an issue"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-lightbulb"></i>
+  </span>
+<span class="btn__text-container">Open issue</span>
+</a>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/notebooks/02_daten_importieren.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Modul 2: Datensatz importieren und inspizieren</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-datensatz-special-eurobarometer-503">2.1 Der Datensatz “Special Eurobarometer 503”</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uber-den-datensatz">Über den Datensatz:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pakete-laden">2.2 Pakete laden</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#daten-importieren">2.3 Daten importieren</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-r">In R:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-python">In Python:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demo-arbeiten-mit-einem-dataframe">2.4 Demo: Arbeiten mit einem DataFrame</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datensatz-inspizieren">2.5 Datensatz inspizieren</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#erste-zeilen-anzeigen">2.5.1 Erste Zeilen anzeigen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-des-datensatzes">2.5.2 Struktur des Datensatzes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-sehen-wir-hier">Was sehen wir hier?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dimensionen-des-datensatzes">2.5.3 Dimensionen des Datensatzes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spaltennamen-anzeigen">2.5.4 Spaltennamen anzeigen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deskriptive-statistiken">2.5.5 Deskriptive Statistiken</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-bedeuten-diese-werte">Was bedeuten diese Werte?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kategoriale-variablen-inspizieren">2.5.6 Kategoriale Variablen inspizieren</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#einzelne-spalten-auswahlen">2.6 Einzelne Spalten auswählen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fehlende-werte-identifizieren">2.7 Fehlende Werte identifizieren</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quiz-testen-sie-ihr-wissen">🎯 Quiz: Testen Sie Ihr Wissen!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung-probieren-sie-selbst">✏️ Übung: Probieren Sie selbst!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenfassung-modul-2">📚 Zusammenfassung Modul 2</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vergleich-r-python">Vergleich R ↔ Python:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weiter-zu-modul-3-explorative-datenanalyse">➡️ Weiter zu Modul 3: Explorative Datenanalyse</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="modul-2-datensatz-importieren-und-inspizieren">
+<h1>Modul 2: Datensatz importieren und inspizieren<a class="headerlink" href="#modul-2-datensatz-importieren-und-inspizieren" title="Link to this heading">#</a></h1>
+<section id="der-datensatz-special-eurobarometer-503">
+<h2>2.1 Der Datensatz “Special Eurobarometer 503”<a class="headerlink" href="#der-datensatz-special-eurobarometer-503" title="Link to this heading">#</a></h2>
+<p>In diesem Modul arbeiten wir mit dem Datensatz <strong>“Special Eurobarometer 503: Attitudes towards the impact of digitalisation on daily lives”</strong>.</p>
+<section id="uber-den-datensatz">
+<h3>Über den Datensatz:<a class="headerlink" href="#uber-den-datensatz" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>Quelle</strong>: GESIS - Leibniz-Institut für Sozialwissenschaften</p></li>
+<li><p><strong>Erhebung</strong>: Juni 2020</p></li>
+<li><p><strong>Stichprobe</strong>: 27.498 Befragte aus 28 europäischen Ländern</p></li>
+<li><p><strong>Thema</strong>: Einstellungen zur Digitalisierung im Alltag</p></li>
+</ul>
+</section>
+</section>
+<section id="pakete-laden">
+<h2>2.2 Pakete laden<a class="headerlink" href="#pakete-laden" title="Link to this heading">#</a></h2>
+<p>Zuerst laden wir die benötigten Pakete:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Grundlegende Pakete</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="c1"># Für SPSS-Dateien</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pyreadstat</span>
+
+<span class="c1"># Einstellungen</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s1">&#39;display.max_columns&#39;</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s1">&#39;display.width&#39;</span><span class="p">,</span> <span class="mi">1000</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s1">&#39;seaborn-v0_8-whitegrid&#39;</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;✅ Pakete geladen!&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">ModuleNotFoundError</span><span class="g g-Whitespace">                       </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">line</span> <span class="mi">2</span>
+<span class="g g-Whitespace">      </span><span class="mi">1</span> <span class="c1"># Grundlegende Pakete</span>
+<span class="ne">----&gt; </span><span class="mi">2</span> <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="g g-Whitespace">      </span><span class="mi">4</span> <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="ne">ModuleNotFoundError</span>: No module named &#39;pandas&#39;
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="daten-importieren">
+<h2>2.3 Daten importieren<a class="headerlink" href="#daten-importieren" title="Link to this heading">#</a></h2>
+<section id="in-r">
+<h3>In R:<a class="headerlink" href="#in-r" title="Link to this heading">#</a></h3>
+<div class="highlight-r notranslate"><div class="highlight"><pre><span></span><span class="nf">library</span><span class="p">(</span><span class="n">haven</span><span class="p">)</span>
+<span class="n">df_full</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read_spss</span><span class="p">(</span><span class="s">&quot;ZA7602_v1_0_0.sav&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="in-python">
+<h3>In Python:<a class="headerlink" href="#in-python" title="Link to this heading">#</a></h3>
+<p>Wir nutzen das Paket <code class="docutils literal notranslate"><span class="pre">pyreadstat</span></code>, das ähnlich wie <code class="docutils literal notranslate"><span class="pre">haven</span></code> in R funktioniert:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Daten laden</span>
+<span class="c1"># In einem echten Projekt würden Sie hier den Pfad zu Ihrer SPSS-Datei angeben</span>
+<span class="c1"># df_full, meta = pyreadstat.read_sav(&#39;ZA7602_v1_0_0.sav&#39;)</span>
+
+<span class="c1"># Für dieses Tutorial laden wir die bereits konvertierten Daten</span>
+<span class="c1"># (In JupyterLite funktioniert der direkte Import großer Dateien nicht optimal)</span>
+
+<span class="c1"># Demo: Kleinen Beispieldatensatz erstellen</span>
+<span class="c1"># Im echten Tutorial würden Sie die vollständigen Daten laden</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;💡 Info: Im vollständigen Tutorial werden hier die echten Eurobarometer-Daten geladen&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;📊 Datensatz-Größe: 27.498 Zeilen × 623 Spalten&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="demo-arbeiten-mit-einem-dataframe">
+<h2>2.4 Demo: Arbeiten mit einem DataFrame<a class="headerlink" href="#demo-arbeiten-mit-einem-dataframe" title="Link to this heading">#</a></h2>
+<p>Da wir in diesem interaktiven Tutorial nicht die kompletten 27.498 Zeilen laden können, arbeiten wir mit einem repräsentativen Beispiel:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Beispiel-Datensatz erstellen (simuliert den echten Datensatz)</span>
+<span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">n</span> <span class="o">=</span> <span class="mi">500</span>  <span class="c1"># Anzahl simulierter Befragter</span>
+
+<span class="n">df_full</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span>
+    <span class="s1">&#39;uniqid&#39;</span><span class="p">:</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span>
+    <span class="s1">&#39;isocntry&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="s1">&#39;DE&#39;</span><span class="p">,</span> <span class="s1">&#39;FR&#39;</span><span class="p">,</span> <span class="s1">&#39;IT&#39;</span><span class="p">,</span> <span class="s1">&#39;ES&#39;</span><span class="p">,</span> <span class="s1">&#39;PL&#39;</span><span class="p">,</span> <span class="s1">&#39;NL&#39;</span><span class="p">,</span> <span class="s1">&#39;BE&#39;</span><span class="p">,</span> <span class="s1">&#39;AT&#39;</span><span class="p">],</span> <span class="n">n</span><span class="p">),</span>
+    <span class="s1">&#39;d11&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">]),</span>  <span class="c1"># Internetnutzung</span>
+    <span class="s1">&#39;d62_1&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.08</span><span class="p">,</span> <span class="mf">0.04</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">,</span> <span class="mf">0.01</span><span class="p">]),</span>
+    <span class="s1">&#39;d62_2&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.35</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.03</span><span class="p">,</span> <span class="mf">0.02</span><span class="p">]),</span>
+    <span class="s1">&#39;qc11_1&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]),</span>  <span class="c1"># Digitale Kompetenz</span>
+    <span class="s1">&#39;qc11_2&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">]),</span>
+    <span class="s1">&#39;d15a_1&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">9</span><span class="p">],</span> <span class="n">n</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="p">[</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">]),</span>  <span class="c1"># Geschlecht</span>
+    <span class="s1">&#39;d25&#39;</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="n">n</span><span class="p">),</span>  <span class="c1"># Alter</span>
+<span class="p">})</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;✅ Beispiel-Datensatz erstellt mit </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_full</span><span class="p">)</span><span class="si">}</span><span class="s2"> Zeilen&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;📊 Anzahl Spalten: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_full</span><span class="o">.</span><span class="n">columns</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="datensatz-inspizieren">
+<h2>2.5 Datensatz inspizieren<a class="headerlink" href="#datensatz-inspizieren" title="Link to this heading">#</a></h2>
+<section id="erste-zeilen-anzeigen">
+<h3>2.5.1 Erste Zeilen anzeigen<a class="headerlink" href="#erste-zeilen-anzeigen" title="Link to this heading">#</a></h3>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">head(df_full)</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">df_full.head()</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Erste 5 Zeilen anzeigen</span>
+<span class="n">df_full</span><span class="o">.</span><span class="n">head</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Letzte 5 Zeilen anzeigen</span>
+<span class="n">df_full</span><span class="o">.</span><span class="n">tail</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="struktur-des-datensatzes">
+<h3>2.5.2 Struktur des Datensatzes<a class="headerlink" href="#struktur-des-datensatzes" title="Link to this heading">#</a></h3>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">str(df_full)</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">df_full.info()</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_full</span><span class="o">.</span><span class="n">info</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="was-sehen-wir-hier">
+<h3>Was sehen wir hier?<a class="headerlink" href="#was-sehen-wir-hier" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>RangeIndex</strong>: Anzahl der Zeilen (0 bis n-1)</p></li>
+<li><p><strong>Data columns</strong>: Liste aller Spalten mit deren Datentyp</p></li>
+<li><p><strong>dtypes</strong>: Übersicht der Datentypen</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">int64</span></code>: Ganzzahlen</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">float64</span></code>: Dezimalzahlen</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">object</span></code>: Text/kategoriale Daten</p></li>
+</ul>
+</li>
+<li><p><strong>memory usage</strong>: Speicherverbrauch des DataFrames</p></li>
+</ul>
+</section>
+<section id="dimensionen-des-datensatzes">
+<h3>2.5.3 Dimensionen des Datensatzes<a class="headerlink" href="#dimensionen-des-datensatzes" title="Link to this heading">#</a></h3>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">dim(df_full)</span></code> oder <code class="docutils literal notranslate"><span class="pre">nrow()</span></code> und <code class="docutils literal notranslate"><span class="pre">ncol()</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">df_full.shape</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Dimension: </span><span class="si">{</span><span class="n">df_full</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Anzahl Zeilen: </span><span class="si">{</span><span class="n">df_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Anzahl Spalten: </span><span class="si">{</span><span class="n">df_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Gesamtzahl Zellen: </span><span class="si">{</span><span class="n">df_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">df_full</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="spaltennamen-anzeigen">
+<h3>2.5.4 Spaltennamen anzeigen<a class="headerlink" href="#spaltennamen-anzeigen" title="Link to this heading">#</a></h3>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">names(df_full)</span></code> oder <code class="docutils literal notranslate"><span class="pre">colnames()</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">df_full.columns</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Alle Spaltennamen:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_full</span><span class="o">.</span><span class="n">columns</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="deskriptive-statistiken">
+<h3>2.5.5 Deskriptive Statistiken<a class="headerlink" href="#deskriptive-statistiken" title="Link to this heading">#</a></h3>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">summary(df_full)</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">df_full.describe()</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Numerische Variablen zusammenfassen</span>
+<span class="n">df_full</span><span class="o">.</span><span class="n">describe</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="was-bedeuten-diese-werte">
+<h3>Was bedeuten diese Werte?<a class="headerlink" href="#was-bedeuten-diese-werte" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><strong>count</strong>: Anzahl gültiger (nicht-fehlender) Werte</p></li>
+<li><p><strong>mean</strong>: Durchschnitt/Mittelwert</p></li>
+<li><p><strong>std</strong>: Standardabweichung (Streuung)</p></li>
+<li><p><strong>min</strong>: Kleinster Wert</p></li>
+<li><p><strong>25%</strong>: 1. Quartil (25% der Werte liegen darunter)</p></li>
+<li><p><strong>50%</strong>: Median (Mittelwert, 50% liegen darunter)</p></li>
+<li><p><strong>75%</strong>: 3. Quartil (75% der Werte liegen darunter)</p></li>
+<li><p><strong>max</strong>: Größter Wert</p></li>
+</ul>
+</section>
+<section id="kategoriale-variablen-inspizieren">
+<h3>2.5.6 Kategoriale Variablen inspizieren<a class="headerlink" href="#kategoriale-variablen-inspizieren" title="Link to this heading">#</a></h3>
+<p>Für kategoriale Variablen (wie Ländercodes) ist <code class="docutils literal notranslate"><span class="pre">describe()</span></code> weniger hilfreich. Hier nutzen wir <code class="docutils literal notranslate"><span class="pre">value_counts()</span></code>:</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Häufigkeiten der Länder</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Verteilung der Befragten nach Ländern:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_full</span><span class="p">[</span><span class="s1">&#39;isocntry&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Visualisierung</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">df_full</span><span class="p">[</span><span class="s1">&#39;isocntry&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_values</span><span class="p">()</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kind</span><span class="o">=</span><span class="s1">&#39;barh&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;steelblue&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">&#39;Anzahl Befragter pro Land&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">&#39;Anzahl&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">&#39;Land (ISO-Code)&#39;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="einzelne-spalten-auswahlen">
+<h2>2.6 Einzelne Spalten auswählen<a class="headerlink" href="#einzelne-spalten-auswahlen" title="Link to this heading">#</a></h2>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">df_full$d11</span></code> oder <code class="docutils literal notranslate"><span class="pre">df_full[&quot;d11&quot;]</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">df_full['d11']</span></code> oder <code class="docutils literal notranslate"><span class="pre">df_full.d11</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Eine Spalte auswählen</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Erste 10 Werte der Variable &#39;d11&#39; (Internetnutzung):&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_full</span><span class="p">[</span><span class="s1">&#39;d11&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Mehrere Spalten auswählen</span>
+<span class="n">spalten_auswahl</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;isocntry&#39;</span><span class="p">,</span> <span class="s1">&#39;d11&#39;</span><span class="p">,</span> <span class="s1">&#39;d25&#39;</span><span class="p">]</span>
+<span class="n">df_subset</span> <span class="o">=</span> <span class="n">df_full</span><span class="p">[</span><span class="n">spalten_auswahl</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">df_subset</span><span class="o">.</span><span class="n">head</span><span class="p">())</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fehlende-werte-identifizieren">
+<h2>2.7 Fehlende Werte identifizieren<a class="headerlink" href="#fehlende-werte-identifizieren" title="Link to this heading">#</a></h2>
+<p>In R: <code class="docutils literal notranslate"><span class="pre">is.na()</span></code> oder <code class="docutils literal notranslate"><span class="pre">sum(is.na())</span></code><br />
+In Python: <code class="docutils literal notranslate"><span class="pre">isna()</span></code> oder <code class="docutils literal notranslate"><span class="pre">isnull()</span></code></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Anzahl fehlender Werte pro Spalte</span>
+<span class="n">fehlende_werte</span> <span class="o">=</span> <span class="n">df_full</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Fehlende Werte pro Variable:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fehlende_werte</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Prozentsatz fehlender Werte</span>
+<span class="n">prozent_fehlend</span> <span class="o">=</span> <span class="p">(</span><span class="n">df_full</span><span class="o">.</span><span class="n">isnull</span><span class="p">()</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_full</span><span class="p">))</span> <span class="o">*</span> <span class="mi">100</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">Prozent fehlende Werte pro Variable:&quot;</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">prozent_fehlend</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="quiz-testen-sie-ihr-wissen">
+<h2>🎯 Quiz: Testen Sie Ihr Wissen!<a class="headerlink" href="#quiz-testen-sie-ihr-wissen" title="Link to this heading">#</a></h2>
+<p><strong>Frage 1</strong>: Welcher Befehl zeigt die ersten Zeilen eines DataFrames an?</p>
+<p>A) <code class="docutils literal notranslate"><span class="pre">df.first()</span></code><br />
+B) <code class="docutils literal notranslate"><span class="pre">df.head()</span></code><br />
+C) <code class="docutils literal notranslate"><span class="pre">df.top()</span></code><br />
+D) <code class="docutils literal notranslate"><span class="pre">df.show()</span></code></p>
+<details>
+<summary>Klicken Sie für die Lösung</summary>
+<p><strong>Antwort B</strong> ist richtig! <code class="docutils literal notranslate"><span class="pre">df.head()</span></code> zeigt standardmäßig die ersten 5 Zeilen.</p>
+</details>
+<hr class="docutils" />
+<p><strong>Frage 2</strong>: Wie viele Dimensionen hat ein DataFrame?</p>
+<p>A) Eine (nur Zeilen)<br />
+B) Zwei (Zeilen und Spalten)<br />
+C) Drei (Zeilen, Spalten, Ebenen)<br />
+D) Variabel</p>
+<details>
+<summary>Klicken Sie für die Lösung</summary>
+<p><strong>Antwort B</strong> ist richtig! Ein DataFrame ist zweidimensional: Zeilen und Spalten.</p>
+</details></section>
+<section id="ubung-probieren-sie-selbst">
+<h2>✏️ Übung: Probieren Sie selbst!<a class="headerlink" href="#ubung-probieren-sie-selbst" title="Link to this heading">#</a></h2>
+<p><strong>Aufgabe 1</strong>: Finden Sie heraus, wie viele einzigartige Länder im Datensatz vorkommen.</p>
+<p><em>Tipp: Nutzen Sie die Methode <code class="docutils literal notranslate"><span class="pre">.nunique()</span></code></em></p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ihr Code hier:</span>
+<span class="n">anzahl_laender</span> <span class="o">=</span> <span class="n">df_full</span><span class="p">[</span><span class="s1">&#39;isocntry&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">nunique</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Anzahl einzigartiger Länder: </span><span class="si">{</span><span class="n">anzahl_laender</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>Aufgabe 2</strong>: Berechnen Sie das Durchschnittsalter (<code class="docutils literal notranslate"><span class="pre">d25</span></code>) der Befragten.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Ihr Code hier:</span>
+<span class="n">durchschnittsalter</span> <span class="o">=</span> <span class="n">df_full</span><span class="p">[</span><span class="s1">&#39;d25&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Durchschnittsalter: </span><span class="si">{</span><span class="n">durchschnittsalter</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2"> Jahre&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="zusammenfassung-modul-2">
+<h2>📚 Zusammenfassung Modul 2<a class="headerlink" href="#zusammenfassung-modul-2" title="Link to this heading">#</a></h2>
+<p>Sie haben gelernt:</p>
+<ul class="simple">
+<li><p>✅ Wie man SPSS-Dateien mit <code class="docutils literal notranslate"><span class="pre">pyreadstat</span></code> importiert</p></li>
+<li><p>✅ Grundlegende Inspektionsmethoden: <code class="docutils literal notranslate"><span class="pre">.head()</span></code>, <code class="docutils literal notranslate"><span class="pre">.info()</span></code>, <code class="docutils literal notranslate"><span class="pre">.shape</span></code>, <code class="docutils literal notranslate"><span class="pre">.describe()</span></code></p></li>
+<li><p>✅ Wie man Spalten auswählt und auf sie zugreift</p></li>
+<li><p>✅ Fehlende Werte identifizieren mit <code class="docutils literal notranslate"><span class="pre">.isnull()</span></code></p></li>
+<li><p>✅ Häufigkeitsverteilungen mit <code class="docutils literal notranslate"><span class="pre">.value_counts()</span></code></p></li>
+</ul>
+<section id="vergleich-r-python">
+<h3>Vergleich R ↔ Python:<a class="headerlink" href="#vergleich-r-python" title="Link to this heading">#</a></h3>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>Aufgabe</p></th>
+<th class="head"><p>R</p></th>
+<th class="head"><p>Python</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Erste Zeilen</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">head()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.head()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Struktur</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">str()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.info()</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Zusammenfassung</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">summary()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.describe()</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Dimensionen</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">dim()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.shape</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>Spalte auswählen</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">df$spalte</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">df['spalte']</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>Fehlende Werte</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">is.na()</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.isnull()</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<hr class="docutils" />
+<section id="weiter-zu-modul-3-explorative-datenanalyse">
+<h3>➡️ Weiter zu Modul 3: Explorative Datenanalyse<a class="headerlink" href="#weiter-zu-modul-3-explorative-datenanalyse" title="Link to this heading">#</a></h3>
+<p>Im nächsten Modul werden wir die Daten genauer untersuchen und visualisieren!</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./notebooks"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="01_einleitung.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Modul 1: Einleitung &amp; Setup</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="03_explorative_analyse.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Modul 3: Explorative Datenanalyse</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#der-datensatz-special-eurobarometer-503">2.1 Der Datensatz “Special Eurobarometer 503”</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#uber-den-datensatz">Über den Datensatz:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pakete-laden">2.2 Pakete laden</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#daten-importieren">2.3 Daten importieren</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-r">In R:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#in-python">In Python:</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#demo-arbeiten-mit-einem-dataframe">2.4 Demo: Arbeiten mit einem DataFrame</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#datensatz-inspizieren">2.5 Datensatz inspizieren</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#erste-zeilen-anzeigen">2.5.1 Erste Zeilen anzeigen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#struktur-des-datensatzes">2.5.2 Struktur des Datensatzes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-sehen-wir-hier">Was sehen wir hier?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#dimensionen-des-datensatzes">2.5.3 Dimensionen des Datensatzes</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#spaltennamen-anzeigen">2.5.4 Spaltennamen anzeigen</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#deskriptive-statistiken">2.5.5 Deskriptive Statistiken</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#was-bedeuten-diese-werte">Was bedeuten diese Werte?</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#kategoriale-variablen-inspizieren">2.5.6 Kategoriale Variablen inspizieren</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#einzelne-spalten-auswahlen">2.6 Einzelne Spalten auswählen</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fehlende-werte-identifizieren">2.7 Fehlende Werte identifizieren</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#quiz-testen-sie-ihr-wissen">🎯 Quiz: Testen Sie Ihr Wissen!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ubung-probieren-sie-selbst">✏️ Übung: Probieren Sie selbst!</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#zusammenfassung-modul-2">📚 Zusammenfassung Modul 2</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#vergleich-r-python">Vergleich R ↔ Python:</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#weiter-zu-modul-3-explorative-datenanalyse">➡️ Weiter zu Modul 3: Explorative Datenanalyse</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By The Jupyter Book Community
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=8878045cc6db502f8baf"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=8878045cc6db502f8baf"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
